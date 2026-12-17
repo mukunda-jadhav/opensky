@@ -28,7 +28,13 @@ function noTranscript(client) {
   client.done(client.tr?.(message) ?? message);
 }
 class Speech {
-  constructor(start, submit, prepare, rate = 24000, platform = process.platform) {
+  constructor(
+    start,
+    submit,
+    prepare,
+    rate = 24000,
+    platform = process.platform,
+  ) {
     this.rate = rate;
     this.platform = platform;
     this.pauseBlocks = 18;
