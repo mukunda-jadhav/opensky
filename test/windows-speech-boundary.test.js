@@ -40,7 +40,8 @@ test("Windows local speech waits 600 ms before submitting a sentence", async () 
   assert.equal(submitted.length, 0);
   speech.push(block(24000));
   assert.equal(submitted.length, 1);
-  assert.equal(submitted[0].pending, null);
+  assert.ok(submitted[0].pending);
+  assert.equal(submitted[0].pending.controller.signal.aborted, false);
 });
 
 test("Windows speech that resumes during the longer pause is not submitted early", async () => {
