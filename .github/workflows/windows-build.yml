@@ -1,0 +1,39 @@
+name: Windows installer
+
+on:
+  push:
+    branches: [windows-voice-performance]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-installer-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Windows x64 installer
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Check package sources and install hooks
+        run: node scripts/check-lockfile.js
+      - run: npm ci --ignore-scripts
+      - name: Build unsigned Windows installer
+        run: npm run dist -- --win nsis --x64 --publish never
+      - name: Upload installer
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+        with:
+          name: Opensky-Windows-x64-Setup
+          path: dist/*Setup.exe
+          if-no-files-found: error
+          retention-days: 30
