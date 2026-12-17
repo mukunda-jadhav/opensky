@@ -44,7 +44,9 @@ test("Windows local speech waits 600 ms before submitting a sentence", async () 
   assert.equal(submitted[0].pending.controller.signal.aborted, false);
 });
 
-test("Windows speech that resumes during the longer pause is not submitted early", async () => {
+test(
+  "Windows speech that resumes during the longer pause is not submitted early",
+  async () => {
   const { speech, submitted, requests } = fixture("win32");
   for (let i = 0; i < 23; i++) speech.push(block(24000));
   await tick();
@@ -55,7 +57,8 @@ test("Windows speech that resumes during the longer pause is not submitted early
   assert.equal(submitted.length, 0);
   speech.push(block(24000));
   assert.equal(submitted.length, 1);
-});
+  },
+);
 
 test("other platforms retain the 260 ms local speech boundary", () => {
   const { speech } = fixture("darwin");
